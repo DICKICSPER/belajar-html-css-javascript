@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Web Interaktif — HTML, CSS &amp; JavaScript</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+        <a href="#beranda" class="brand" data-view-target="beranda">
+          <span class="brand-badge">WEB</span>
+          <span>Belajar Web Interaktif</span>
+        </a>
+      </div>
+      <nav class="main-tabs" aria-label="Navigasi utama">
+        <button class="tab-btn active" data-view-target="beranda">Beranda</button>
+        <button class="tab-btn" data-view-target="html">HTML (12)</button>
+        <button class="tab-btn" data-view-target="css">CSS (12)</button>
+        <button class="tab-btn" data-view-target="js">JS (12)</button>
+        <button class="tab-btn" data-view-target="kamus">Kamus Syntax</button>
+        <button class="tab-btn" data-view-target="editor">Code Editor</button>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Ganti tema">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span id="sidebarTitle">Daftar Materi</span>
+        <button class="icon-btn close-sidebar" id="closeSidebar" aria-label="Tutup">✕</button>
+      </div>
+      <div id="sidebarContent"></div>
+    </aside>
+
+    <main class="main-content">
+      <!-- BERANDA -->
+      <section class="view active" id="view-beranda">
+        <div class="hero-card">
+          <span class="hero-pill">36 Modul Lengkap • Kamus Syntax Terpadu • Code Editor</span>
+          <h1>Kuasai HTML, CSS &amp; JavaScript dalam Satu Platform</h1>
+          <p>Pelajari pondasi pembuatan website secara terstruktur mulai dari struktur <strong>HTML5</strong>, tata letak <strong>CSS3</strong> dengan kontrol interaktif, hingga logika <strong>JavaScript</strong> lengkap dengan <strong>Kamus Syntax</strong> dan <strong>Code Editor (Sandbox)</strong> terisolasi.</p>
+          <div class="hero-cta">
+            <button class="btn-primary" data-view-target="html">Mulai Belajar HTML →</button>
+            <button class="btn-light" data-view-target="css">Belajar CSS →</button>
+            <button class="btn-light" data-view-target="js">Belajar JS →</button>
+            <button class="btn-light" data-view-target="editor">Buka Code Editor →</button>
+          </div>
+        </div>
+
+        <div class="card progress-card">
+          <div class="progress-head">
+            <div>
+              <h2>Progres Belajar Terpadu</h2>
+              <p class="muted" id="progressSummaryText">0 dari 36 modul selesai (0%)</p>
+            </div>
+            <button class="btn-outline" id="resetProgressBtn">Reset Semua Progres</button>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="overallProgressBar" style="width:0%"></div></div>
+          <div class="mini-progress-grid">
+            <div class="mini-prog">
+              <div class="mini-prog-head"><span>HTML</span><span id="htmlProgText">0/12</span></div>
+              <div class="progress-track sm"><div class="progress-fill html-fill" id="htmlProgBar" style="width:0%"></div></div>
+            </div>
+            <div class="mini-prog">
+              <div class="mini-prog-head"><span>CSS</span><span id="cssProgText">0/12</span></div>
+              <div class="progress-track sm"><div class="progress-fill css-fill" id="cssProgBar" style="width:0%"></div></div>
+            </div>
+            <div class="mini-prog">
+              <div class="mini-prog-head"><span>JavaScript</span><span id="jsProgText">0/12</span></div>
+              <div class="progress-track sm"><div class="progress-fill js-fill" id="jsProgBar" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card feature-card">
+            <span class="badge-orange">12 MODUL</span>
+            <h3>HTML5 Interaktif</h3>
+            <p class="muted">Struktur dasar, teks, tautan, gambar, list, tabel, formulir, semantik, media, iframe, wadah, dan entitas dengan pratinjau aman terisolasi.</p>
+            <button class="btn-outline" style="width:fit-content;margin-top:auto" data-view-target="html">Buka Materi HTML →</button>
+          </article>
+          <article class="card feature-card">
+            <span class="badge-blue">12 MODUL</span>
+            <h3>CSS3 Interaktif</h3>
+            <p class="muted">Dilengkapi slider, dropdown &amp; color picker untuk Warna, Box Model, Tipografi, Flexbox, Grid, Border, serta Shadow &amp; Transform.</p>
+            <button class="btn-outline" style="width:fit-content;margin-top:auto" data-view-target="css">Buka Materi CSS →</button>
+          </article>
+          <article class="card feature-card">
+            <span class="badge-amber">12 MODUL</span>
+            <h3>JavaScript Interaktif</h3>
+            <p class="muted">Simulasi langsung Variabel, Operator, Percabangan, Perulangan, Function, Array, DOM Manipulation, Event Listener, dan Async/Await.</p>
+            <button class="btn-outline" style="width:fit-content;margin-top:auto" data-view-target="js">Buka Materi JS →</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- MATERI HTML -->
+      <section class="view" id="view-html">
+        <div class="section-intro">
+          <h1>Materi HTML Lengkap (12 Modul)</h1>
+          <p class="muted">Edit kode di setiap modul untuk langsung melihat pratinjau hasilnya secara aman di dalam iframe terisolasi.</p>
+        </div>
+        <div id="htmlModulesContainer" class="modules-stack"></div>
+      </section>
+
+      <!-- MATERI CSS -->
+      <section class="view" id="view-css">
+        <div class="section-intro">
+          <h1>Materi CSS Lengkap (12 Modul)</h1>
+          <p class="muted">Gunakan slider &amp; dropdown pada modul interaktif untuk melihat perubahan visual dan kode CSS secara real-time.</p>
+        </div>
+        <div id="cssModulesContainer" class="modules-stack"></div>
+      </section>
+
+      <!-- MATERI JS -->
+      <section class="view" id="view-js">
+        <div class="section-intro">
+          <h1>Materi JavaScript Lengkap (12 Modul)</h1>
+          <p class="muted">Gunakan input, slider, dropdown, dan tombol aksi pada modul interaktif untuk melihat output JavaScript secara langsung.</p>
+        </div>
+        <div id="jsModulesContainer" class="modules-stack"></div>
+      </section>
+
+      <!-- KAMUS SYNTAX TERPADU -->
+      <section class="view" id="view-kamus">
+        <div class="section-intro">
+          <h1>Kamus Syntax Terpadu (HTML, CSS &amp; JS)</h1>
+          <p class="muted">Pilih bahasa, cari nama tag/properti/syntax, atau filter berdasarkan kategori untuk melihat fungsi, contoh kode, dan output visualnya.</p>
+        </div>
+        <div class="card">
+          <div class="subtab-row" id="kamusLangTabs">
+            <button type="button" class="subtab-btn active" data-lang="html">HTML</button>
+            <button type="button" class="subtab-btn" data-lang="css">CSS</button>
+            <button type="button" class="subtab-btn" data-lang="js">JavaScript</button>
+          </div>
+          <div class="search-bar">
+            <input type="text" id="syntaxSearch" class="search-input" placeholder="Cari syntax... (misal: form, flex, map, querySelector)" />
+            <span id="syntaxCount" class="muted" style="align-self:center;font-weight:700"></span>
+          </div>
+          <div class="filter-row" id="syntaxFilters"></div>
+          <div class="syntax-table-wrap">
+            <table class="syntax-table">
+              <thead>
+                <tr>
+                  <th style="width:185px" id="syntaxColHeader">Tag / Syntax</th>
+                  <th>Penjelasan &amp; Contoh Kode</th>
+                  <th style="width:230px">Contoh Output</th>
+                </tr>
+              </thead>
+              <tbody id="syntaxTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CODE EDITOR (SANDBOX) -->
+      <section class="view" id="view-editor">
+        <div class="section-intro">
+          <h1>Code Editor (Sandbox Playground)</h1>
+          <p class="muted">Tulis kode HTML, CSS &amp; JavaScript bebas di sisi kiri dan lihat hasilnya secara aman di sisi kanan. Kode tersimpan otomatis di browser kamu.</p>
+        </div>
+        <div class="card">
+          <div class="sandbox-toolbar">
+            <div class="sandbox-toolbar-left">
+              <select id="templateSelect" class="sandbox-select" aria-label="Pilih Starter Template">
+                <option value="profil">Template: Halaman Profil Sederhana</option>
+                <option value="formulir">Template: Formulir Pendaftaran</option>
+                <option value="tabel">Template: Tabel Jadwal Belajar</option>
+                <option value="kosong">Template: Halaman Kosong</option>
+              </select>
+              <label class="autorun-toggle">
+                <input type="checkbox" id="autoRunToggle" checked />
+                <span>Auto-Run</span>
+              </label>
+            </div>
+            <div class="sandbox-toolbar-right">
+              <button type="button" class="btn-run" id="runSandboxBtn">▶ Jalankan</button>
+              <button type="button" class="btn-outline" id="copySandboxBtn">Salin Kode</button>
+              <button type="button" class="btn-outline" id="downloadSandboxBtn">⬇ Unduh .html</button>
+              <button type="button" class="btn-outline" id="resetSandboxBtn">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="sandbox-grid">
+            <div class="sandbox-pane">
+              <div class="sandbox-pane-head">
+                <span>Editor HTML / CSS / JS</span>
+                <span id="sandboxStatus">Tersimpan otomatis</span>
+              </div>
+              <textarea id="sandboxCode" class="sandbox-editor" spellcheck="false" aria-label="Editor kode HTML"></textarea>
+            </div>
+            <div class="sandbox-pane">
+              <div class="sandbox-pane-head">
+                <span>Pratinjau Hasil (Terisolasi)</span>
+                <span>iframe sandbox</span>
+              </div>
+              <iframe id="sandboxPreview" class="sandbox-iframe" sandbox="allow-scripts allow-forms" title="Pratinjau Code Editor"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
